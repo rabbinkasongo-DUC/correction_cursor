@@ -1,0 +1,302 @@
+/* ceci est la prompt IA utilisée: identifie et corrige les bogues de mise en page, Transforme-le en un composant personnalisable (par exemple, Carte(titre, prix, caractéristiques), sépare le html du css et js, le bouton démarrer l'essaie et choisir premium doivent etre sur la même hauteur enfin de facilité le deplacement du choix de l'utilisateur */
+
+VOICI LE CODE INITIAL
+--------------------------------
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing {
+width: 300px;
+margin: auto;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 10px;
+text-align: left;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+}
+
+.btn:hover {
+background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div class="pricing">
+<h2 class="title">Forfait de base<h2>
+<p class="price">9,99 $/mois</p>
+
+<ul class="features">
+<li>1 Go de stockage</li>
+<li>Assistance de base</li>
+<li>Toutes les fonctionnalités principales</li>
+</ul>
+
+<button class="btn">Démarrer l'essai</button>
+</div>
+
+</body>
+</html>
+
+VOICI LE CODE CORRIGER
+----------------------------------------
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartes de tarification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="cartes-container">
+        <!-- Les cartes seront générées dynamiquement par JavaScript -->
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+<!--css-->
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.pricing {
+    width: 300px;
+    background-color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.price {
+    font-size: 32px;
+    color: #4CAF50;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.features {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 25px;
+    flex: 1;
+}
+
+.features li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    color: #666;
+    position: relative;
+    padding-left: 25px;
+}
+
+.features li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.features li:last-child {
+    border-bottom: none;
+}
+
+.btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    margin-top: auto;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+
+
+<!--js-->
+
+/**
+ * Composant Carte - Crée une carte de tarification personnalisable
+ * @param {string} titre - Le titre de la carte
+ * @param {string} prix - Le prix affiché
+ * @param {Array<string>} caracteristiques - Liste des caractéristiques
+ * @param {string} texteBouton - Texte du bouton (optionnel, défaut: "Démarrer l'essai")
+ * @returns {HTMLElement} - L'élément DOM de la carte
+ */
+function Carte(titre, prix, caracteristiques, texteBouton = "Démarrer l'essai") {
+    // Créer l'élément conteneur principal
+    const carte = document.createElement('div');
+    carte.className = 'pricing';
+    
+    // Créer le titre
+    const titreElement = document.createElement('h2');
+    titreElement.className = 'title';
+    titreElement.textContent = titre;
+    
+    // Créer le prix
+    const prixElement = document.createElement('p');
+    prixElement.className = 'price';
+    prixElement.textContent = prix;
+    
+    // Créer la liste des caractéristiques
+    const listeFeatures = document.createElement('ul');
+    listeFeatures.className = 'features';
+    
+    // Ajouter chaque caractéristique à la liste
+    caracteristiques.forEach(function(caracteristique) {
+        const item = document.createElement('li');
+        item.textContent = caracteristique;
+        listeFeatures.appendChild(item);
+    });
+    
+    // Créer le bouton
+    const bouton = document.createElement('button');
+    bouton.className = 'btn';
+    bouton.textContent = texteBouton;
+    
+    // Assembler tous les éléments
+    carte.appendChild(titreElement);
+    carte.appendChild(prixElement);
+    carte.appendChild(listeFeatures);
+    carte.appendChild(bouton);
+    
+    return carte;
+}
+
+// Exemple d'utilisation : créer plusieurs cartes
+const container = document.getElementById('cartes-container');
+
+// Carte 1 : Forfait de base
+const carte1 = Carte(
+    'Forfait de base',
+    '9,99 $/mois',
+    [
+        '1 Go de stockage',
+        'Assistance de base',
+        'Toutes les fonctionnalités principales'
+    ]
+);
+
+// Carte 2 : Forfait Premium
+const carte2 = Carte(
+    'Forfait Premium',
+    '19,99 $/mois',
+    [
+        '10 Go de stockage',
+        'Assistance prioritaire',
+        'Toutes les fonctionnalités principales',
+        'Support 24/7',
+        'Sauvegarde automatique'
+    ],
+    'Choisir Premium'
+);
+
+// Carte 3 : Forfait Entreprise
+const carte3 = Carte(
+    'Forfait Entreprise',
+    '49,99 $/mois',
+    [
+        'Stockage illimité',
+        'Assistance dédiée',
+        'Toutes les fonctionnalités',
+        'Support 24/7',
+        'Sauvegarde automatique',
+        'Accès API',
+        'Gestion d\'équipe'
+    ],
+    'Contacter les ventes'
+);
+
+// Ajouter les cartes au conteneur
+container.appendChild(carte1);
+container.appendChild(carte2);
+container.appendChild(carte3);
+
+
+
+
+
